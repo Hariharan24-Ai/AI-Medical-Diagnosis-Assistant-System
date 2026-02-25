@@ -1,4 +1,4 @@
-﻿import requests
+import requests
 import os
 from flask import current_app
 import dotenv
@@ -6,8 +6,8 @@ dotenv.load_dotenv()
 
 class GrokChatbot:
     def __init__(self, api_key=None):
-        self.api_key = os.getenv("HF_API_KEY")
-        self.base_url = "https://api-inference.huggingface.co/models/Qwen/Qwen3.5-397B-A17B:fastest" # Placeholder for Grok API URL
+        self.api_key = os.getenv("GROK_API_KEY")
+        self.base_url = "https://api.x.ai/v1/responses" # Placeholder for Grok API URL
 
     def get_response(self, user_input, chat_history=None):
         if not self.api_key:
@@ -34,7 +34,7 @@ class GrokChatbot:
         messages.append({"role": "user", "content": user_input})
 
         payload = {
-            "model": "Qwen/Qwen3.5-397B-A17B:fastest", 
+            "model": "grok-3-mini", 
             "messages": messages,
             "temperature": 0.7
         }
